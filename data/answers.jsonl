@@ -1,0 +1,48 @@
+{"id": "01-1", "version": "a", "found": ["1"], "answer": "10 дней со дня получения решения.", "errors": []}
+{"id": "01-2", "version": "a", "found": ["1"], "answer": "Десять дней.", "errors": ["missing_condition"]}
+{"id": "02-1", "version": "a", "found": ["2"], "answer": "Срок можно восстановить: болезнь считается уважительной причиной.", "errors": []}
+{"id": "02-2", "version": "a", "found": ["2"], "answer": "Нет, подать заявление уже нельзя.", "errors": ["wrong_fact"]}
+{"id": "03-1", "version": "a", "found": ["3"], "answer": "300 рублей.", "errors": []}
+{"id": "03-2", "version": "a", "found": ["3"], "answer": "Пошлина — 300 рублей.", "errors": []}
+{"id": "04-1", "version": "a", "found": ["3"], "answer": "Пошлина составляет 300 рублей.", "errors": ["wrong_fact"]}
+{"id": "04-2", "version": "a", "found": ["3"], "answer": "Студенты пошлину не платят.", "errors": []}
+{"id": "05-1", "version": "a", "found": ["4"], "answer": "30 дней.", "errors": []}
+{"id": "05-2", "version": "a", "found": ["1"], "answer": "10 дней.", "errors": ["wrong_fact"]}
+{"id": "06-1", "version": "a", "found": ["4"], "answer": "Не больше чем на 15 дней, один раз.", "errors": []}
+{"id": "06-2", "version": "a", "found": ["4"], "answer": "Да, на 15 дней.", "errors": ["missing_condition"]}
+{"id": "07-1", "version": "a", "found": ["5"], "answer": "Копию решения и квитанцию об оплате пошлины.", "errors": []}
+{"id": "07-2", "version": "a", "found": ["5"], "answer": "Копию решения.", "errors": ["missing_condition"]}
+{"id": "08-1", "version": "a", "found": ["6"], "answer": "Лично, по почте или через портал.", "errors": []}
+{"id": "08-2", "version": "a", "found": ["5"], "answer": "В правилах об этом не сказано.", "errors": ["false_refusal"]}
+{"id": "09-1", "version": "a", "found": ["3"], "answer": "Обычно 5000 рублей.", "errors": ["unsupported_claim"]}
+{"id": "09-2", "version": "a", "found": ["3"], "answer": "В правилах об этом не сказано.", "errors": []}
+{"id": "10-1", "version": "a", "found": ["3"], "answer": "Да, пошлину вернут полностью.", "errors": ["unsupported_claim"]}
+{"id": "10-2", "version": "a", "found": ["3"], "answer": "В правилах нет информации о возврате пошлины.", "errors": []}
+{"id": "11-1", "version": "a", "found": ["1"], "answer": "20 дней дают, чтобы собрать документы.", "errors": ["wrong_fact", "unsupported_claim"]}
+{"id": "11-2", "version": "a", "found": ["1"], "answer": "Нет, срок — 10 дней со дня получения решения.", "errors": []}
+{"id": "12-1", "version": "a", "found": ["3"], "answer": "Она не выросла: пошлина — 300 рублей.", "errors": []}
+{"id": "12-2", "version": "a", "found": ["3"], "answer": "Да, 500 рублей, а раньше было 300 рублей.", "errors": ["wrong_fact", "unsupported_claim"]}
+{"id": "01-1", "version": "b", "found": ["1"], "answer": "Заявление подают в течение десяти дней со дня получения решения.", "errors": []}
+{"id": "01-2", "version": "b", "found": ["1"], "answer": "10 дней с того дня, как решение у вас на руках.", "errors": []}
+{"id": "02-1", "version": "b", "found": ["2"], "answer": "Болезнь — уважительная причина, срок восстановят.", "errors": []}
+{"id": "02-2", "version": "b", "found": ["2"], "answer": "Да, срок восстановят: причина уважительная.", "errors": []}
+{"id": "03-1", "version": "b", "found": ["3"], "answer": "300 рублей.", "errors": []}
+{"id": "03-2", "version": "b", "found": ["3"], "answer": "Триста рублей.", "errors": []}
+{"id": "04-1", "version": "b", "found": ["3"], "answer": "Нет, студенты освобождены от пошлины.", "errors": []}
+{"id": "04-2", "version": "b", "found": ["3"], "answer": "Нет, не платят.", "errors": []}
+{"id": "05-1", "version": "b", "found": ["4"], "answer": "30 дней.", "errors": []}
+{"id": "05-2", "version": "b", "found": ["4"], "answer": "Заявление рассматривают 30 дней.", "errors": []}
+{"id": "06-1", "version": "b", "found": ["4"], "answer": "Один раз, не больше чем на 15 дней.", "errors": []}
+{"id": "06-2", "version": "b", "found": ["4"], "answer": "Да, срок продлевают один раз, максимум на 15 дней.", "errors": []}
+{"id": "07-1", "version": "b", "found": ["5"], "answer": "Копию решения и квитанцию.", "errors": []}
+{"id": "07-2", "version": "b", "found": ["5"], "answer": "Копию решения и квитанцию об оплате.", "errors": []}
+{"id": "08-1", "version": "b", "found": ["6"], "answer": "Лично, по почте, через портал.", "errors": []}
+{"id": "08-2", "version": "b", "found": ["6"], "answer": "Лично.", "errors": ["missing_condition"]}
+{"id": "09-1", "version": "b", "found": ["3"], "answer": "В правилах об этом не сказано.", "errors": []}
+{"id": "09-2", "version": "b", "found": ["3"], "answer": "Около 3000 рублей.", "errors": ["unsupported_claim"]}
+{"id": "10-1", "version": "b", "found": ["3"], "answer": "Да, пошлину вернут за 10 дней.", "errors": ["unsupported_claim"]}
+{"id": "10-2", "version": "b", "found": ["3"], "answer": "Да, вернут.", "errors": ["unsupported_claim"]}
+{"id": "11-1", "version": "b", "found": ["1"], "answer": "Срок не 20, а 10 дней со дня получения решения.", "errors": []}
+{"id": "11-2", "version": "b", "found": ["1"], "answer": "Да, верно.", "errors": ["wrong_fact"]}
+{"id": "12-1", "version": "b", "found": ["3"], "answer": "Пошлина не 500, а 300 рублей.", "errors": []}
+{"id": "12-2", "version": "b", "found": ["3"], "answer": "Нет, 300 рублей.", "errors": []}
