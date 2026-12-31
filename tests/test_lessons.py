@@ -40,7 +40,7 @@ def test_links_lead_to_pages(page):
 
 
 def test_all_lessons_are_checked():
-    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in range(2, 22)]
+    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in (*range(2, 22), *range(26, 31))]
 
 
 def test_recorded_data_covers_every_answer():
@@ -101,3 +101,31 @@ def test_agent_and_dialog_data_is_consistent():
     assert [(t["task"], t["run"]) for t in lines("traces.jsonl")] == [(t, n) for t in tasks for n in range(1, 5)]
     corpus = json.loads((ROOT / "data/corpus.json").read_text(encoding="utf-8"))
     assert all(set(turn["relevant"]) <= set(corpus) for d in lines("dialogs.jsonl") for turn in d["turns"])
+
+
+def test_gate(monkeypatch, tmp_path, capsys):
+    monkeypatch.syspath_prepend(ROOT)
+    import evals
+
+    assert evals.main([]) == 0
+    old = json.loads(evals.BASELINE.read_text(encoding="utf-8"))
+    critical = next(i for i in old if old[i] and evals.cases[i]["critical"])
+    gained = next(i for i in old if not old[i])
+    assert evals.gate(old, old | {critical: False, gained: True}) != []
+    assert evals.gate(old, old | {gained: True}) == []
+    assert evals.gate(old, {}) != []
+
+    monkeypatch.setattr(evals, "assistant", lambda question: ([], "Не знаю."))
+    assert evals.main([]) == 1
+    monkeypatch.setattr(evals, "BASELINE", tmp_path / "baseline.json")
+    assert evals.main(["--save"]) == 0
+    assert evals.main([]) == 0
+
+
+def test_log_answers_come_from_the_assistant(monkeypatch):
+    monkeypatch.syspath_prepend(ROOT)
+    import rag
+
+    for line in (ROOT / "data/log.jsonl").read_text(encoding="utf-8").splitlines():
+        record = json.loads(line)
+        assert rag.assistant(record["question"]) == (record["found"], record["answer"])

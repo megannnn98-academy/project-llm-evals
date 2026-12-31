@@ -31,15 +31,15 @@
 23. Promptfoo — запланировано
 24. [DeepEval на практике](deepeval-course/index.md) — отдельный модуль из 13 уроков и итоговый практикум с ноутбуками
 25. Langfuse — запланировано
-26. CI/CD — запланировано
-27. Production monitoring — запланировано
-28. Стоимость и задержка — запланировано
-29. Обратная связь — запланировано
-30. Итоговый проект — запланировано
+26. [CI/CD](lesson-26.md)
+27. [Production monitoring](lesson-27.md)
+28. [Стоимость и задержка](lesson-28.md)
+29. [Обратная связь](lesson-29.md)
+30. [Итоговый проект](lesson-30.md)
 
 ## Как запускать примеры
 
-Урокам 2–21 нужны только Python 3.10 или новее, папка `data` и файлы `search.py` и `rag.py`. Ключи и пакеты не нужны:
+Урокам 2–21 и 26–30 нужны только Python 3.10 или новее, папка `data` и файлы `search.py`, `rag.py` и `evals.py`. Ключи и пакеты не нужны:
 
 ```text
 git clone https://github.com/megannnn98-academy/project-llm-evals
