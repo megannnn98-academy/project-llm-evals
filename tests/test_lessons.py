@@ -1,4 +1,5 @@
 """Код уроков начиная со второго выполняется, а показанный в тексте вывод совпадает с настоящим."""
+import codeop
 import contextlib
 import io
 import json
@@ -30,6 +31,21 @@ def test_code_prints_what_the_lesson_shows(lesson, monkeypatch):
     monkeypatch.chdir(ROOT)
     for printed, shown in outputs(lesson.read_text(encoding="utf-8")):
         assert printed == shown
+
+
+@pytest.mark.parametrize("lesson", sorted(ROOT.glob("lesson-*.md")), ids=lambda path: path.stem)
+def test_code_can_be_pasted_into_console(lesson):
+    """Консоль Python до 3.13 ждёт пустую строку после цикла или функции, иначе теряет их."""
+    for _, code in re.findall(r"(```+)python\n(.*?)\1\n", lesson.read_text(encoding="utf-8"), re.S):
+        entered = []
+        for line in code.splitlines():
+            entered.append(line)
+            try:
+                complete = codeop.compile_command("\n".join(entered))
+            except SyntaxError as error:
+                pytest.fail(f"{line!r}: {error}")
+            if complete:
+                entered = []
 
 
 @pytest.mark.parametrize("page", [ROOT / "README.md", *sorted(ROOT.glob("lesson-*.md"))], ids=lambda path: path.stem)
