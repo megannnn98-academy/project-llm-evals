@@ -5,6 +5,7 @@ on:
       - '*.md'
       - 'data/**'
       - 'search.py'
+      - 'rag.py'
       - 'tests/**'
       - '.github/workflows/lessons.yml'
   workflow_dispatch:
