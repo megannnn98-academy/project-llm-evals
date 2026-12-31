@@ -56,7 +56,7 @@ def test_links_lead_to_pages(page):
 
 
 def test_all_lessons_are_checked():
-    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in range(2, 17)]
+    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in range(2, 22)]
 
 
 def test_recorded_data_covers_every_answer():
@@ -94,3 +94,26 @@ def test_search_data_is_consistent():
     keys = [(a["id"], a["version"]) for a in lines("answers.jsonl")]
     assert [(c["id"], c["version"]) for c in lines("claims.jsonl")] == keys
     assert {c["support"] for a in lines("claims.jsonl") for c in a["claims"]} <= {"yes", "no", "contradicts"}
+
+
+def test_rag_module_matches_lesson_16(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    monkeypatch.syspath_prepend(ROOT)
+    import rag
+
+    names = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        for _, code, _ in CODE.findall((ROOT / "lesson-16.md").read_text(encoding="utf-8")):
+            exec(code, names)
+    for case in names["cases"]:
+        assert names["assistant"](case["question"]) == rag.assistant(case["question"])
+
+
+def test_agent_and_dialog_data_is_consistent():
+    def lines(name):
+        return [json.loads(line) for line in (ROOT / "data" / name).read_text(encoding="utf-8").splitlines()]
+
+    tasks = [t["id"] for t in lines("tasks.jsonl")]
+    assert [(t["task"], t["run"]) for t in lines("traces.jsonl")] == [(t, n) for t in tasks for n in range(1, 5)]
+    corpus = json.loads((ROOT / "data/corpus.json").read_text(encoding="utf-8"))
+    assert all(set(turn["relevant"]) <= set(corpus) for d in lines("dialogs.jsonl") for turn in d["turns"])

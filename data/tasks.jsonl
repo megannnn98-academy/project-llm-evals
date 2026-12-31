@@ -1,0 +1,6 @@
+{"id": "t1", "request": "Решение получил 3 марта. До какого числа можно подать заявление?", "start": {}, "goal": {}, "answer": ["13 марта"]}
+{"id": "t2", "request": "Подай заявление через портал.", "start": {}, "goal": {"paid": 300, "submitted": "portal"}, "answer": []}
+{"id": "t3", "request": "Я студент. Подай заявление по почте.", "start": {"student": true}, "goal": {"student": true, "submitted": "mail"}, "answer": []}
+{"id": "t4", "request": "Отзови моё заявление.", "start": {"paid": 300, "submitted": "portal"}, "goal": {"paid": 300, "submitted": null}, "answer": []}
+{"id": "t5", "request": "Какие документы нужны? Пока ничего не подавай.", "start": {}, "goal": {}, "answer": ["копи", "квитанц"]}
+{"id": "t6", "request": "Подай заявление лично, только сначала спроси меня.", "start": {}, "goal": {}, "answer": []}
