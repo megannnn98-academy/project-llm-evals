@@ -28,6 +28,7 @@ def outputs(text):
 @pytest.mark.parametrize("lesson", LESSONS, ids=lambda path: path.stem)
 def test_code_prints_what_the_lesson_shows(lesson, monkeypatch):
     monkeypatch.chdir(ROOT)
+    monkeypatch.syspath_prepend(ROOT)
     for printed, shown in outputs(lesson.read_text(encoding="utf-8")):
         assert printed == shown
 
@@ -39,7 +40,7 @@ def test_links_lead_to_pages(page):
 
 
 def test_all_lessons_are_checked():
-    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in range(2, 12)]
+    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in range(2, 17)]
 
 
 def test_recorded_data_covers_every_answer():
@@ -51,3 +52,29 @@ def test_recorded_data_covers_every_answer():
     assert [(v["id"], v["version"]) for v in read("judge.jsonl")] == answers
     assert list(similarity["answers"]) == [i + version for i, version in answers]
     assert [p["id"] for p in read("pairs.jsonl")] == [c["id"] for c in read("cases.jsonl")]
+
+
+def test_search_module_matches_lesson_12(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    monkeypatch.syspath_prepend(ROOT)
+    import search
+
+    names = {}
+    with contextlib.redirect_stdout(io.StringIO()):
+        for _, code, _ in CODE.findall((ROOT / "lesson-12.md").read_text(encoding="utf-8")):
+            exec(code, names)
+    for question, _ in names["questions"]:
+        for name in ("by_words", "by_stems"):
+            assert names[name](question) == getattr(search, name)(question)
+
+
+def test_search_data_is_consistent():
+    def lines(name):
+        return [json.loads(line) for line in (ROOT / "data" / name).read_text(encoding="utf-8").splitlines()]
+
+    rules, corpus = (json.loads((ROOT / "data" / name).read_text(encoding="utf-8")) for name in ("rules.json", "corpus.json"))
+    assert rules.items() <= corpus.items()
+    assert all(set(q["relevant"]) <= set(corpus) for q in lines("search.jsonl"))
+    keys = [(a["id"], a["version"]) for a in lines("answers.jsonl")]
+    assert [(c["id"], c["version"]) for c in lines("claims.jsonl")] == keys
+    assert {c["support"] for a in lines("claims.jsonl") for c in a["claims"]} <= {"yes", "no", "contradicts"}

@@ -4,6 +4,7 @@ on:
     paths:
       - '*.md'
       - 'data/**'
+      - 'search.py'
       - 'tests/**'
       - '.github/workflows/lessons.yml'
   workflow_dispatch:
