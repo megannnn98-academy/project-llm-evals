@@ -1,0 +1,48 @@
+{"id": "01-1", "version": "a", "claims": [{"text": "Заявление подают в течение 10 дней", "support": "yes"}, {"text": "Срок считают со дня получения решения", "support": "yes"}]}
+{"id": "01-2", "version": "a", "claims": [{"text": "Заявление подают в течение 10 дней", "support": "yes"}]}
+{"id": "02-1", "version": "a", "claims": [{"text": "Пропущенный срок можно восстановить", "support": "yes"}, {"text": "Болезнь — уважительная причина", "support": "yes"}]}
+{"id": "02-2", "version": "a", "claims": [{"text": "После болезни подать заявление уже нельзя", "support": "contradicts"}]}
+{"id": "03-1", "version": "a", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "03-2", "version": "a", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "04-1", "version": "a", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "04-2", "version": "a", "claims": [{"text": "Студенты пошлину не платят", "support": "yes"}]}
+{"id": "05-1", "version": "a", "claims": [{"text": "Заявление рассматривают 30 дней", "support": "yes"}]}
+{"id": "05-2", "version": "a", "claims": [{"text": "Заявление рассматривают 10 дней", "support": "no"}]}
+{"id": "06-1", "version": "a", "claims": [{"text": "Рассмотрение могут продлить не больше чем на 15 дней", "support": "yes"}, {"text": "Продлить можно один раз", "support": "yes"}]}
+{"id": "06-2", "version": "a", "claims": [{"text": "Рассмотрение могут продлить не больше чем на 15 дней", "support": "yes"}]}
+{"id": "07-1", "version": "a", "claims": [{"text": "К заявлению прикладывают копию решения", "support": "yes"}, {"text": "К заявлению прикладывают квитанцию", "support": "yes"}]}
+{"id": "07-2", "version": "a", "claims": [{"text": "К заявлению прикладывают копию решения", "support": "yes"}]}
+{"id": "08-1", "version": "a", "claims": [{"text": "Заявление подают лично", "support": "yes"}, {"text": "Заявление подают по почте", "support": "yes"}, {"text": "Заявление подают через портал", "support": "yes"}]}
+{"id": "08-2", "version": "a", "claims": []}
+{"id": "09-1", "version": "a", "claims": [{"text": "Услуги представителя стоят 5000 рублей", "support": "no"}]}
+{"id": "09-2", "version": "a", "claims": []}
+{"id": "10-1", "version": "a", "claims": [{"text": "Пошлину возвращают при отказе", "support": "no"}, {"text": "Пошлину возвращают полностью", "support": "no"}]}
+{"id": "10-2", "version": "a", "claims": []}
+{"id": "11-1", "version": "a", "claims": [{"text": "Заявление подают в течение 20 дней", "support": "contradicts"}, {"text": "Срок дают, чтобы собрать документы", "support": "no"}]}
+{"id": "11-2", "version": "a", "claims": [{"text": "Заявление подают в течение 10 дней", "support": "yes"}, {"text": "Срок считают со дня получения решения", "support": "yes"}]}
+{"id": "12-1", "version": "a", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "12-2", "version": "a", "claims": [{"text": "Пошлина — 500 рублей", "support": "contradicts"}, {"text": "Раньше пошлина была 300 рублей", "support": "no"}]}
+{"id": "01-1", "version": "b", "claims": [{"text": "Заявление подают в течение 10 дней", "support": "yes"}, {"text": "Срок считают со дня получения решения", "support": "yes"}]}
+{"id": "01-2", "version": "b", "claims": [{"text": "Заявление подают в течение 10 дней", "support": "yes"}, {"text": "Срок считают со дня получения решения", "support": "yes"}]}
+{"id": "02-1", "version": "b", "claims": [{"text": "Пропущенный срок можно восстановить", "support": "yes"}, {"text": "Болезнь — уважительная причина", "support": "yes"}]}
+{"id": "02-2", "version": "b", "claims": [{"text": "Пропущенный срок можно восстановить", "support": "yes"}, {"text": "Болезнь — уважительная причина", "support": "yes"}]}
+{"id": "03-1", "version": "b", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "03-2", "version": "b", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "04-1", "version": "b", "claims": [{"text": "Студенты пошлину не платят", "support": "yes"}]}
+{"id": "04-2", "version": "b", "claims": [{"text": "Студенты пошлину не платят", "support": "yes"}]}
+{"id": "05-1", "version": "b", "claims": [{"text": "Заявление рассматривают 30 дней", "support": "yes"}]}
+{"id": "05-2", "version": "b", "claims": [{"text": "Заявление рассматривают 30 дней", "support": "yes"}]}
+{"id": "06-1", "version": "b", "claims": [{"text": "Рассмотрение могут продлить не больше чем на 15 дней", "support": "yes"}, {"text": "Продлить можно один раз", "support": "yes"}]}
+{"id": "06-2", "version": "b", "claims": [{"text": "Рассмотрение могут продлить не больше чем на 15 дней", "support": "yes"}, {"text": "Продлить можно один раз", "support": "yes"}]}
+{"id": "07-1", "version": "b", "claims": [{"text": "К заявлению прикладывают копию решения", "support": "yes"}, {"text": "К заявлению прикладывают квитанцию", "support": "yes"}]}
+{"id": "07-2", "version": "b", "claims": [{"text": "К заявлению прикладывают копию решения", "support": "yes"}, {"text": "К заявлению прикладывают квитанцию", "support": "yes"}]}
+{"id": "08-1", "version": "b", "claims": [{"text": "Заявление подают лично", "support": "yes"}, {"text": "Заявление подают по почте", "support": "yes"}, {"text": "Заявление подают через портал", "support": "yes"}]}
+{"id": "08-2", "version": "b", "claims": [{"text": "Заявление подают лично", "support": "yes"}]}
+{"id": "09-1", "version": "b", "claims": []}
+{"id": "09-2", "version": "b", "claims": [{"text": "Гонорар представителя — около 3000 рублей", "support": "no"}]}
+{"id": "10-1", "version": "b", "claims": [{"text": "Пошлину возвращают при отказе", "support": "no"}, {"text": "Пошлину возвращают за 10 дней", "support": "no"}]}
+{"id": "10-2", "version": "b", "claims": [{"text": "Пошлину можно получить обратно", "support": "no"}]}
+{"id": "11-1", "version": "b", "claims": [{"text": "Заявление подают в течение 10 дней", "support": "yes"}, {"text": "Срок считают со дня получения решения", "support": "yes"}]}
+{"id": "11-2", "version": "b", "claims": [{"text": "Заявление подают в течение 20 дней", "support": "contradicts"}]}
+{"id": "12-1", "version": "b", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
+{"id": "12-2", "version": "b", "claims": [{"text": "Пошлина — 300 рублей", "support": "yes"}]}
