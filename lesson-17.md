@@ -28,6 +28,7 @@ sample = traces[4]
 print(tasks[sample["task"]]["request"])
 for step in sample["steps"]:
     print("   ", step["tool"], step["args"], "→ " + step["result"] if "result" in step else "")
+
 print("Ответ:", sample["answer"])
 ```
 
