@@ -1,6 +1,7 @@
 """Помощник из rag.py под присмотром Inspect AI. Разобрано в уроке 22.
 
 inspect eval examples/inspect_rag.py --model none
+inspect eval examples/inspect_rag.py -T ask_model=true --model groq/openai/gpt-oss-20b --limit 5
 inspect view
 """
 import sys
@@ -15,6 +16,7 @@ from inspect_ai.solver import solver
 
 from evals import cases, correct
 from rag import assistant
+from search import by_stems, corpus
 
 
 @solver
@@ -23,6 +25,20 @@ def our_assistant():
         found, state.output.completion = assistant(state.input_text)
         state.metadata["found"] = found
         return state
+
+    return solve
+
+
+@solver
+def model_assistant():
+    async def solve(state, generate):
+        found = by_stems(state.input_text)[:3]
+        state.metadata["found"] = found
+        rules_text = "\n".join(corpus[n] for n in found)
+        state.user_prompt.text = (
+            "Ответь одним предложением и только по этим правилам. "
+            f"Если ответа в них нет, так и скажи.\n\n{rules_text}\n\nВопрос: {state.input_text}")
+        return await generate(state)
 
     return solve
 
@@ -39,10 +55,10 @@ def facts():
 
 
 @task
-def rules():
+def rules(ask_model=False):
     return Task(
         dataset=[Sample(id=i, input=c["question"], target=c["reference"],
                         metadata={"kind": c["kind"], "group": c["group"]}) for i, c in cases.items()],
-        solver=our_assistant(),
+        solver=model_assistant() if ask_model else our_assistant(),
         scorer=facts(),
     )

@@ -10,6 +10,7 @@
 
 Весь пример лежит в папке `examples/promptfoo`. Главный файл — `promptfooconfig.yaml`:
 
+<!-- {% raw %} -->
 ```yaml
 description: Помощник по правилам
 prompts:
@@ -29,6 +30,7 @@ defaultTest:
     - type: javascript
       value: output.length <= 200
 ```
+<!-- {% endraw %} -->
 
 Читается сверху вниз:
 

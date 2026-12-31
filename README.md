@@ -55,3 +55,11 @@ python
 pip install pytest
 python -m pytest -q tests
 ```
+
+Примеры и вывод уроков 22, 23 и 25 проверяются отдельно, им нужны пакеты и `promptfoo`:
+
+```text
+pip install -r examples/requirements.txt
+npm install -g promptfoo@0.128.0
+python -m pytest -q examples
+```

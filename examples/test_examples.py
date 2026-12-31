@@ -8,6 +8,7 @@ import http.server
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,11 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
 
+def shown(lesson, output):
+    """Есть ли в уроке блок с точно таким выводом."""
+    return f"```text\n{output}\n```" in (HERE.parent / f"lesson-{lesson}.md").read_text(encoding="utf-8")
+
+
 def test_inspect(tmp_path):
     from inspect_ai import eval
 
@@ -27,7 +33,26 @@ def test_inspect(tmp_path):
     log, = eval(rules(), model=None, epochs=2, log_dir=str(tmp_path), display="none")
     assert log.status == "success"
     metrics = {name: round(m.value, 3) for score in log.results.scores for name, m in score.metrics.items()}
-    assert metrics == {"condition": 0.667, "fact": 0.2, "false_premise": 1.0, "no_answer": 0.0, "all": 0.417, "stderr": 0.12}
+    assert shown(22, "\n".join(f"{name:<15}{metrics[name]:.3f}" for name in sorted(metrics)))
+
+
+def test_inspect_with_model(tmp_path):
+    from inspect_ai import eval
+    from inspect_ai.model import ModelOutput, get_model
+
+    from inspect_rag import rules
+
+    prompts = []
+
+    def reply(messages, *_):
+        prompts.append(messages[-1].text)
+        return ModelOutput.from_content("mockllm/model", "Не знаю.")
+
+    log, = eval(rules(ask_model=True), model=get_model("mockllm/model", custom_outputs=reply), limit=5,
+                log_dir=str(tmp_path), display="none")
+    assert log.status == "success", log.error
+    assert len(prompts) == 5
+    assert all("Вопрос: " in prompt and "дней" in prompt for prompt in prompts)
 
 
 @pytest.fixture
@@ -93,7 +118,9 @@ def test_langfuse_sends_steps_and_hides_personal_data(server):
 def test_langfuse_experiment(server):
     done = run(sys.executable, str(HERE / "langfuse_rag.py"), "experiment")
     assert done.returncode == 0, done.stderr
-    assert "facts: 0.417" in done.stdout and "верно: 10.000" in done.stdout
+    lesson = (HERE.parent / "lesson-25.md").read_text(encoding="utf-8")
+    block = re.search(r"```text\n(Average Scores:.*?)```", lesson, re.S)[1]
+    assert block in done.stdout
 
 
 @pytest.mark.skipif(not shutil.which("promptfoo"), reason="нет promptfoo: npm install -g promptfoo@0.128.0")
@@ -105,7 +132,10 @@ def test_promptfoo(tmp_path):
     done = run(*command, cwd=HERE / "promptfoo", env=environment)
     assert done.returncode == 100, done.stdout + done.stderr
     stats = json.loads(report.read_text(encoding="utf-8"))["results"]["stats"]
-    assert (stats["successes"], stats["failures"], stats["errors"]) == (21, 27, 0)
+    passed, failed, errors = stats["successes"], stats["failures"], stats["errors"]
+    total = passed + failed + errors
+    assert shown(23, f"✓ {passed} passed ({passed / total:.2%})\n✗ {failed} failed ({failed / total:.2%})\n"
+                     f"{errors} errors ({errors / total:.0%})")
 
     done = run(*command, cwd=HERE / "promptfoo", env={**environment, "PROMPTFOO_PASS_RATE_THRESHOLD": "40"})
     assert done.returncode == 0

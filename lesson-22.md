@@ -53,7 +53,7 @@ def facts():
     return score
 ```
 
-Проверка `correct` та же самая, из `evals.py`. Инструмент новый, а правда прежняя, и так и должно быть: переехал — сверь числа со старыми.
+Проверка `correct` знакома по [уроку 16](lesson-16.md) и лежит в `evals.py`, а весь этот файл разберёт [урок 26](lesson-26.md). Инструмент новый, а правда прежняя, и так и должно быть: переехал — сверь числа со старыми.
 
 В первой строке две просьбы. `grouped` считает точность отдельно по видам вопросов. `stderr(cluster="group")` считает погрешность и помнит, что вопросы у нас ходят парами: про это был [урок 21](lesson-21.md).
 
@@ -61,11 +61,11 @@ def facts():
 
 ```py
 @task
-def rules():
+def rules(ask_model=False):
     return Task(
         dataset=[Sample(id=i, input=c["question"], target=c["reference"],
                         metadata={"kind": c["kind"], "group": c["group"]}) for i, c in cases.items()],
-        solver=our_assistant(),
+        solver=model_assistant() if ask_model else our_assistant(),
         scorer=facts(),
     )
 ```
@@ -97,7 +97,30 @@ inspect view
 
 ## Подключаем настоящую модель
 
-Замени solver на готовый `generate()` и передай модель в команде, например `--model groq/openai/gpt-oss-20b`. Понадобятся ключ и пакет провайдера. Вот что пригодится сразу:
+У Inspect есть готовый solver `generate()`, но он отправит модели голый вопрос. А правила у нас вымышленные, знать их модель неоткуда. Поэтому сначала находим статьи и кладём их в промпт:
+
+```py
+@solver
+def model_assistant():
+    async def solve(state, generate):
+        found = by_stems(state.input_text)[:3]
+        state.metadata["found"] = found
+        rules_text = "\n".join(corpus[n] for n in found)
+        state.user_prompt.text = (
+            "Ответь одним предложением и только по этим правилам. "
+            f"Если ответа в них нет, так и скажи.\n\n{rules_text}\n\nВопрос: {state.input_text}")
+        return await generate(state)
+
+    return solve
+```
+
+Он уже есть в файле, включает его параметр `ask_model`:
+
+```text
+inspect eval examples/inspect_rag.py -T ask_model=true --model groq/openai/gpt-oss-20b --limit 5
+```
+
+Понадобятся ключ и пакет провайдера. И учти: `correct` ищет в ответе заготовленные слова, а модель любит сказать по-своему. Прочитай глазами, не забраковала ли проверка верный ответ. Вот что пригодится сразу:
 
 ```text
 --limit 5          сначала пять вопросов, а не все
@@ -106,7 +129,7 @@ inspect view
 --time-limit       потолок времени на один вопрос
 ```
 
-Начинай всегда с `--limit`. Опечатка в промпте на пяти вопросах стоит копейки, а на пяти тысячах — уже историю для коллег.
+Начинай всегда с `--limit`. Опечатка в промпте на пяти вопросах стоит копейки, а на пяти тысячах о ней будут рассказывать новичкам.
 
 Попробуй `--epochs 3` на нашем помощнике: ответов станет 72, а погрешность останется прежней, 0,120. Правильно: повторы не добавляют новых вопросов, и Inspect с `cluster` это понимает.
 

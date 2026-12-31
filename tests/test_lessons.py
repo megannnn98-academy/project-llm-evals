@@ -49,6 +49,13 @@ def test_code_can_be_pasted_into_console(lesson):
                 entered = []
 
 
+@pytest.mark.parametrize("lesson", sorted(ROOT.glob("lesson-*.md")), ids=lambda path: path.stem)
+def test_site_keeps_curly_braces(lesson):
+    """GitHub Pages съедает {{ }} и {% %} вне блока raw."""
+    text = re.sub(r"\{% raw %\}.*?\{% endraw %\}", "", lesson.read_text(encoding="utf-8"), flags=re.S)
+    assert not re.search(r"\{\{|\{%", text)
+
+
 @pytest.mark.parametrize("page", [ROOT / "README.md", *sorted(ROOT.glob("lesson-*.md"))], ids=lambda path: path.stem)
 def test_links_lead_to_pages(page):
     links = re.findall(r"\]\((?!https?://)([^)#]+)", page.read_text(encoding="utf-8"))
