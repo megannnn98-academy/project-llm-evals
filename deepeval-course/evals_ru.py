@@ -33,12 +33,20 @@ from deepeval.models import DeepEvalBaseLLM
 
 # Две разные модели — сознательное решение (см. урок 1).
 # Судья должен быть сильнее проверяемой модели, иначе он пропустит её ошибки.
-JUDGE_MODEL = os.getenv("JUDGE_MODEL", "llama-3.3-70b-versatile")
-APP_MODEL = os.getenv("APP_MODEL", "llama-3.1-8b-instant")
+JUDGE_MODEL = os.getenv("JUDGE_MODEL", "openai/gpt-oss-120b")
+APP_MODEL = os.getenv("APP_MODEL", "openai/gpt-oss-20b")
 
 # Ошибки, которые имеет смысл повторить: лимит запросов (429), сеть, сбой на стороне Groq (5xx).
 # Ошибку 400 (например, слишком длинный промпт) повторять бесполезно — она пробрасывается сразу.
 RETRYABLE = (groq.RateLimitError, groq.APIConnectionError, groq.InternalServerError)
+
+
+def _reasoning(model: str) -> dict[str, str]:
+    """gpt-oss рассуждает перед ответом. Просим короче: рассуждения тоже тратят лимит токенов.
+
+    Другие модели такой параметр могут не принять, поэтому им его не передаём.
+    """
+    return {"reasoning_effort": "low"} if model.startswith("openai/gpt-oss") else {}
 
 
 def get_api_key() -> str:
@@ -121,6 +129,7 @@ class GroqJudge(DeepEvalBaseLLM):
             model=self.model_name,
             temperature=self.temperature,
             messages=[{"role": "user", "content": prompt}],
+            **_reasoning(self.model_name),
         )
         if schema is not None:
             kwargs["response_format"] = {"type": "json_object"}
@@ -182,6 +191,7 @@ _app_client = Groq(api_key=get_api_key(), max_retries=0)
 def app_chat(messages: list[dict], model: str = APP_MODEL, **kwargs):
     """Низкоуровневый вызов тестируемой модели. Возвращает объект сообщения целиком
     (нужно, например, чтобы достать tool_calls в уроке 5)."""
+    kwargs = {**_reasoning(model), **kwargs}
     for attempt in range(6):
         try:
             r = _app_client.chat.completions.create(model=model, messages=messages, **kwargs)

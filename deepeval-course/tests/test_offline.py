@@ -75,6 +75,19 @@ def test_retry(monkeypatch):
     assert len(attempts) == 2
 
 
+@pytest.mark.parametrize("model, expected", [("openai/gpt-oss-20b", "low"), ("qwen/qwen3.6-27b", None)])
+def test_reasoning_effort_only_for_gpt_oss(monkeypatch, model, expected):
+    assert evals_ru.GroqJudge(model)._request("test", None).get("reasoning_effort") == expected
+    seen = []
+    def create(**kwargs):
+        seen.append(kwargs)
+        return response("ответ")
+    monkeypatch.setattr(evals_ru, "_app_client", SimpleNamespace(chat=SimpleNamespace(
+        completions=SimpleNamespace(create=create))))
+    assert evals_ru.app_llm("вопрос", model=model) == "ответ"
+    assert seen[0].get("reasoning_effort") == expected
+
+
 PAGES = sorted(ROOT.glob("[0-9][0-9]-*.md"))
 
 
