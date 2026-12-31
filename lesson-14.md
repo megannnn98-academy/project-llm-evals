@@ -69,6 +69,7 @@ for c in cases:
     lucky = enough([corpus[n] for n in found], c) and not set(c["articles"]) <= set(found)
     if lucky:
         print(c["id"], c["question"], "| нужна", c["articles"], "| пришли", found)
+
 print("Проверено вопросов:", len(cases))
 ```
 
@@ -89,6 +90,7 @@ for c in cases:
     useful += len(set(found) & set(c["articles"]))
     total += len(found)
     first += found[0] in c["articles"]
+
 print(f"Полезных статей: {useful} из {total}, это {useful / total:.0%}")
 print(f"Нужная лежит первой: {first} из {len(cases)}")
 ```
