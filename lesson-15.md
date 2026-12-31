@@ -37,6 +37,7 @@ sample = next(a for a in answers if a["id"] == "12-2" and a["version"] == "a")
 print(sample["answer"], "| статьи:", [rules[n] for n in sample["found"]])
 for claim in sample["claims"]:
     print(f"    {claim['support']:12} {claim['text']}")
+
 print("Верность:", faithfulness(sample))
 ```
 
