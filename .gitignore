@@ -8,3 +8,5 @@ __pycache__/
 .deepeval/
 deepeval-course/data/
 deepeval-course/results/
+logs/
+examples/promptfoo/report.json
