@@ -1,0 +1,17 @@
+description: Помощник по правилам
+prompts:
+  - '{{question}}'
+providers:
+  - id: file://provider.py
+    label: как сейчас
+    config: {search: stems}
+  - id: file://provider.py
+    label: простой поиск
+    config: {search: words}
+tests: file://checks.py:create_tests
+defaultTest:
+  assert:
+    - type: python
+      value: file://checks.py
+    - type: javascript
+      value: output.length <= 200

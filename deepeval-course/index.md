@@ -58,6 +58,10 @@ python -m pytest -q tests
 - `NN-*.md` — страницы уроков; ноутбуки `NN-*.ipynb` собраны из них с помощью [jupytext](https://jupytext.readthedocs.io).
 - `examples/` — регрессионные тесты pytest, golden-датасет и пример workflow GitHub Actions к уроку 7.
 
+## Что дальше
+
+Этот модуль — двадцать четвёртый урок большого курса. Следующий — [урок 25, Langfuse](../lesson-25.md).
+
 ## Благодарности
 
 Структура тем модуля навеяна бесплатным курсом SharadhaAI [«Testing LLM Apps & Agents with DeepEval»](https://learn.sharadhaai.com/deepeval/00-foundations/). Тексты, примеры и код этого модуля написаны заново.

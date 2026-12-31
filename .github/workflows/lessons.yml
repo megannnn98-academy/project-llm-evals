@@ -7,6 +7,7 @@ on:
       - 'search.py'
       - 'rag.py'
       - 'evals.py'
+      - 'examples/**'
       - 'tests/**'
       - '.github/workflows/lessons.yml'
   workflow_dispatch:
@@ -26,3 +27,17 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install pytest
       - run: python -m pytest -q tests
+  examples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install -r examples/requirements.txt
+      - run: npm install -g promptfoo@0.128.0
+      - run: python -m pytest -q examples

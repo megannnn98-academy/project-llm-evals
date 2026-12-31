@@ -49,6 +49,13 @@ def test_code_can_be_pasted_into_console(lesson):
                 entered = []
 
 
+@pytest.mark.parametrize("lesson", sorted(ROOT.glob("lesson-*.md")), ids=lambda path: path.stem)
+def test_site_keeps_curly_braces(lesson):
+    """GitHub Pages съедает {{ }} и {% %} вне блока raw."""
+    text = re.sub(r"\{% raw %\}.*?\{% endraw %\}", "", lesson.read_text(encoding="utf-8"), flags=re.S)
+    assert not re.search(r"\{\{|\{%", text)
+
+
 @pytest.mark.parametrize("page", [ROOT / "README.md", *sorted(ROOT.glob("lesson-*.md"))], ids=lambda path: path.stem)
 def test_links_lead_to_pages(page):
     links = re.findall(r"\]\((?!https?://)([^)#]+)", page.read_text(encoding="utf-8"))
@@ -56,7 +63,7 @@ def test_links_lead_to_pages(page):
 
 
 def test_all_lessons_are_checked():
-    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in (*range(2, 22), *range(26, 31))]
+    assert [path.stem for path in LESSONS] == [f"lesson-{n:02}" for n in range(2, 31) if n != 24]
 
 
 def test_recorded_data_covers_every_answer():
@@ -145,3 +152,20 @@ def test_log_answers_come_from_the_assistant(monkeypatch):
     for line in (ROOT / "data/log.jsonl").read_text(encoding="utf-8").splitlines():
         record = json.loads(line)
         assert rag.assistant(record["question"]) == (record["found"], record["answer"])
+
+
+@pytest.mark.parametrize("lesson, files", [
+    ("lesson-22", ["inspect_rag.py"]),
+    ("lesson-23", ["promptfoo/provider.py", "promptfoo/checks.py", "promptfoo/promptfooconfig.yaml"]),
+    ("lesson-25", ["langfuse_rag.py"]),
+])
+def test_quoted_code_is_in_examples(lesson, files):
+    """Отступ не сравниваем: в уроке кусок функции может стоять с края."""
+    def plain(text):
+        return re.sub(r"\n\s*", "\n", text)
+
+    sources = [plain((ROOT / "examples" / name).read_text(encoding="utf-8")) for name in files]
+    blocks = re.findall(r"```(?:py|yaml)\n(.*?)```", (ROOT / f"{lesson}.md").read_text(encoding="utf-8"), re.S)
+    assert blocks
+    for block in blocks:
+        assert any(plain(block) in source for source in sources), block
